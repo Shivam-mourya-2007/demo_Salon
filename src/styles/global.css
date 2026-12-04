@@ -1,0 +1,330 @@
+@import "./tokens.css";
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  min-height: 100vh;
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+  position: relative;
+  /* Room for sticky mobile action bar */
+  padding-bottom: 76px;
+}
+
+@media (min-width: 860px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+.site-canvas {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#main-content {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, picture, svg, video, iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Accessible visible focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6.2vw, 5.25rem);
+  font-weight: 300;
+  line-height: 1.03;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h4 {
+  font-size: clamp(1.05rem, 2vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+p {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* Section Header Structure - uses --accent-deep for light surfaces */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-deep);
+  margin-bottom: 1.25rem;
+  max-width: 100%;
+}
+
+.section-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  background-color: var(--accent-deep);
+  flex-shrink: 0;
+}
+
+.section-kicker.on-dark {
+  color: var(--accent);
+}
+
+.section-kicker.on-dark::before {
+  background-color: var(--accent);
+}
+
+/* Layout Containers */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  box-sizing: border-box;
+}
+
+.section-pad {
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+}
+
+.hairline-top {
+  border-top: 1px solid var(--line);
+}
+
+.hairline-bottom {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Buttons: Invert Colors on Hover, Max Radius 4px, No Shadows */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.82rem 1.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Primary Ink Button */
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn-primary:hover {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* Outline / Editorial Button */
+.btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-outline:hover {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Accent Rose Gold Button */
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--charcoal);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Charcoal Surface Buttons */
+.btn-charcoal-primary {
+  background-color: var(--bg);
+  color: var(--charcoal);
+  border-color: var(--bg);
+}
+
+.btn-charcoal-primary:hover {
+  background-color: transparent;
+  color: var(--bg);
+  border-color: var(--bg);
+}
+
+.btn-charcoal-outline {
+  background-color: transparent;
+  color: var(--bg);
+  border-color: rgba(245, 241, 234, 0.4);
+}
+
+.btn-charcoal-outline:hover {
+  background-color: var(--bg);
+  color: var(--charcoal);
+  border-color: var(--bg);
+}
+
+/* Sliding Underline Links */
+.editorial-link {
+  position: relative;
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 500;
+  padding-bottom: 2px;
+  max-width: 100%;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-smooth);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Image Zoom Effect (slow zoom 1.04) */
+.zoom-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.zoom-image {
+  transition: transform var(--transition-slow);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zoom-wrap:hover .zoom-image {
+  transform: scale(1.04);
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .zoom-wrap:hover .zoom-image {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,35 @@
+:root {
+  /* Color Palette - Updated Rose Gold on Charcoal */
+  --bg: #F5F1EA;
+  --ink: #1F1E1C;
+  --charcoal: #1C1B1A;
+  --accent: #C98A86; /* Dusty rose gold, from the logo */
+  --accent-deep: #A9625F; /* For text on light backgrounds */
+  --sand: #E4DCCF;
+  --sand-tint: #ECE6DC;
+  --line: rgba(31, 30, 28, 0.15);
+
+  /* Contrast / Charcoal Surface Variants */
+  --charcoal-bg: #1C1B1A;
+  --charcoal-text: #F5F1EA;
+  --charcoal-muted: rgba(245, 241, 234, 0.65);
+  --charcoal-line: rgba(245, 241, 234, 0.15);
+  --ink-muted: rgba(31, 30, 28, 0.68);
+  --ink-soft: rgba(31, 30, 28, 0.45);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout & Spacing */
+  --max-width: 1260px;
+  --gutter: clamp(0.85rem, 3.5vw, 3rem);
+  --section-pad-y: clamp(3.5rem, 7vw, 7.5rem);
+  --radius: 3px;
+  --radius-xs: 2px;
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
